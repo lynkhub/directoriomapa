@@ -5,7 +5,7 @@ import { ArrowLeft, Plus, Pencil, Trash2, Search, MapPin, Phone, Star, X, Upload
 import { Button } from "../components/ui/button";
 import { Input } from "../components/ui/input";
 import { Textarea } from "../components/ui/textarea";
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from "../components/ui/dialog";
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter, DialogDescription } from "../components/ui/dialog";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "../components/ui/select";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "../components/ui/table";
 import { Label } from "../components/ui/label";
@@ -357,6 +357,9 @@ export default function AdminPage() {
             <DialogTitle className="text-white text-xl">
               {editingBusiness ? "Editar Negocio" : "Nuevo Negocio"}
             </DialogTitle>
+            <DialogDescription className="text-zinc-500">
+              Completa la información del negocio. Los campos con * son obligatorios.
+            </DialogDescription>
           </DialogHeader>
           
           <ScrollArea className="max-h-[calc(90vh-140px)] px-6">

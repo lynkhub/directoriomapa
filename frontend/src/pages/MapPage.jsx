@@ -4,7 +4,7 @@ import L from "leaflet";
 import "leaflet/dist/leaflet.css";
 import axios from "axios";
 import { Search, MapPin, Phone, Navigation, Star, ExternalLink, QrCode, Settings, X, Clock, Globe, MessageCircle } from "lucide-react";
-import { Dialog, DialogContent, DialogHeader, DialogTitle } from "../components/ui/dialog";
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "../components/ui/dialog";
 import { Drawer, DrawerContent, DrawerHeader, DrawerTitle } from "../components/ui/drawer";
 import { Button } from "../components/ui/button";
 import { ScrollArea } from "../components/ui/scroll-area";
