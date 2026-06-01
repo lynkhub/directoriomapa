@@ -1,0 +1,25 @@
+{
+  "short_name": "LYNK Ixtapa",
+  "name": "LYNK Ixtapa - Directorio de Negocios",
+  "description": "Descubre los mejores negocios de Ixtapa en un mapa interactivo.",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "type": "image/png",
+      "sizes": "192x192",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "type": "image/png",
+      "sizes": "512x512",
+      "purpose": "any maskable"
+    }
+  ],
+  "start_url": ".",
+  "display": "standalone",
+  "orientation": "portrait",
+  "theme_color": "#050505",
+  "background_color": "#050505",
+  "lang": "es"
+}

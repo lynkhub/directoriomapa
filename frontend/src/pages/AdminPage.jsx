@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import axios from "axios";
-import { ArrowLeft, Plus, Pencil, Trash2, Search, MapPin, Phone, Star, X } from "lucide-react";
+import { ArrowLeft, Plus, Pencil, Trash2, Search, MapPin, Phone, Star, X, Upload } from "lucide-react";
 import { Button } from "../components/ui/button";
 import { Input } from "../components/ui/input";
 import { Textarea } from "../components/ui/textarea";
@@ -67,6 +67,7 @@ export default function AdminPage() {
   const [editingBusiness, setEditingBusiness] = useState(null);
   const [formData, setFormData] = useState(emptyBusiness);
   const [imageUrl, setImageUrl] = useState("");
+  const [uploading, setUploading] = useState(false);
   
   const fetchData = async () => {
     try {
@@ -149,6 +150,28 @@ export default function AdminPage() {
       ...prev,
       images: prev.images.filter((_, i) => i !== index)
     }));
+  };
+
+  const handleFileUpload = async (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    setUploading(true);
+    try {
+      const data = new FormData();
+      data.append("file", file);
+      const res = await axios.post(`${API}/upload`, data, {
+        headers: { "Content-Type": "multipart/form-data" }
+      });
+      const fullUrl = `${BACKEND_URL}${res.data.url}`;
+      setFormData(prev => ({ ...prev, images: [...prev.images, fullUrl] }));
+      toast.success("Imagen subida exitosamente");
+    } catch (error) {
+      console.error("Error uploading file:", error);
+      toast.error(error.response?.data?.detail || "Error al subir la imagen");
+    } finally {
+      setUploading(false);
+      e.target.value = "";
+    }
   };
   
   const handleSubmit = async () => {
@@ -451,7 +474,7 @@ export default function AdminPage() {
                     value={imageUrl}
                     onChange={(e) => setImageUrl(e.target.value)}
                     className="bg-zinc-800 border-zinc-700 text-white flex-1"
-                    placeholder="URL de imagen"
+                    placeholder="Pega una URL de imagen"
                     data-testid="input-image-url"
                   />
                   <Button 
@@ -460,9 +483,32 @@ export default function AdminPage() {
                     className="bg-zinc-700 hover:bg-zinc-600"
                     data-testid="add-image-button"
                   >
-                    Agregar
+                    Agregar URL
                   </Button>
                 </div>
+                <div className="flex items-center gap-2">
+                  <div className="h-px bg-zinc-800 flex-1" />
+                  <span className="text-zinc-500 text-xs">o sube desde tu dispositivo</span>
+                  <div className="h-px bg-zinc-800 flex-1" />
+                </div>
+                <input
+                  type="file"
+                  accept="image/png,image/jpeg,image/jpg,image/gif,image/webp"
+                  onChange={handleFileUpload}
+                  className="hidden"
+                  id="file-upload-input"
+                  data-testid="file-upload-input"
+                />
+                <Button
+                  type="button"
+                  onClick={() => document.getElementById("file-upload-input").click()}
+                  disabled={uploading}
+                  className="w-full bg-red-600 hover:bg-red-700 disabled:opacity-60"
+                  data-testid="upload-file-button"
+                >
+                  <Upload className="w-4 h-4 mr-2" />
+                  {uploading ? "Subiendo..." : "Subir imagen (archivo)"}
+                </Button>
                 {formData.images.length > 0 && (
                   <div className="flex flex-wrap gap-2 mt-2">
                     {formData.images.map((img, index) => (

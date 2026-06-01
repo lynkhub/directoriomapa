@@ -1,6 +1,7 @@
 import { useNavigate } from "react-router-dom";
+import { useState, useEffect } from "react";
 import { QRCodeSVG } from "qrcode.react";
-import { ArrowLeft, Download, Share2, Smartphone } from "lucide-react";
+import { ArrowLeft, Download, Share2, Smartphone, DownloadCloud } from "lucide-react";
 import { Button } from "../components/ui/button";
 import { toast } from "sonner";
 
@@ -10,6 +11,29 @@ const IXTAPA_LOGO = "https://customer-assets.emergentagent.com/job_a0d78d00-0e00
 export default function QRPage() {
   const navigate = useNavigate();
   const appUrl = window.location.origin;
+  const [installPrompt, setInstallPrompt] = useState(null);
+
+  useEffect(() => {
+    const handler = (e) => {
+      e.preventDefault();
+      setInstallPrompt(e);
+    };
+    window.addEventListener("beforeinstallprompt", handler);
+    return () => window.removeEventListener("beforeinstallprompt", handler);
+  }, []);
+
+  const handleInstall = async () => {
+    if (!installPrompt) {
+      toast.info("Para instalar: abre el menú del navegador y elige 'Agregar a pantalla de inicio'.");
+      return;
+    }
+    installPrompt.prompt();
+    const { outcome } = await installPrompt.userChoice;
+    if (outcome === "accepted") {
+      toast.success("¡App instalada!");
+    }
+    setInstallPrompt(null);
+  };
   
   const handleShare = async () => {
     if (navigator.share) {
@@ -101,10 +125,20 @@ export default function QRPage() {
       </div>
       
       {/* Instructions */}
-      <div className="flex items-center gap-3 text-zinc-400 mt-6 mb-8">
+      <div className="flex items-center gap-3 text-zinc-400 mt-6 mb-6">
         <Smartphone className="w-5 h-5" />
         <span>Funciona como app instalable (PWA)</span>
       </div>
+
+      {/* Install App Button */}
+      <Button
+        onClick={handleInstall}
+        className="bg-white text-black hover:bg-zinc-200 px-8 h-12 mb-8 font-semibold"
+        data-testid="install-app-button"
+      >
+        <DownloadCloud className="w-5 h-5 mr-2" />
+        Instalar App
+      </Button>
       
       {/* Action Buttons */}
       <div className="flex gap-4">
