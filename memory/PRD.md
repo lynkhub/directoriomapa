@@ -44,6 +44,13 @@ Spanish (respond to user in Spanish).
 - Image upload by file (Emergent object storage)
 - PWA: manifest, service worker, install prompt button on QR page
 - Accessibility: DialogDescription added to modals
+- Logo enlarged + red-bordered glass pill (much more visible) on map
+- CTA banner "¿Tu negocio aún no está aquí? Conecta tu negocio con quien lo está buscando" (map, dismissible + QR page)
+- WhatsApp connect link to +52 755 104 9666 (wa.me/527551049666) on banner and QR page
+
+## Notes on coverage / future
+- OpenStreetMap tiles cover the whole world → Acapulco, Lázaro Cárdenas, Ixtapa-Zihuatanejo all work. Map currently centers on Ixtapa; a city selector is a backlog item for true multi-city UX.
+- Self-service "Registra tu negocio" with user-placed pin (drag marker / GPS) is a proposed next feature.
 
 ## Auth / Admin
 - Admin panel public (no login) — user choice. Backlog item to add password protection.

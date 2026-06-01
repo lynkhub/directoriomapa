@@ -1,7 +1,7 @@
 import { useNavigate } from "react-router-dom";
 import { useState, useEffect } from "react";
 import { QRCodeSVG } from "qrcode.react";
-import { ArrowLeft, Download, Share2, Smartphone, DownloadCloud } from "lucide-react";
+import { ArrowLeft, Download, Share2, Smartphone, DownloadCloud, MessageCircle } from "lucide-react";
 import { Button } from "../components/ui/button";
 import { toast } from "sonner";
 
@@ -33,6 +33,11 @@ export default function QRPage() {
       toast.success("¡App instalada!");
     }
     setInstallPrompt(null);
+  };
+
+  const connectWhatsApp = () => {
+    const msg = "¡Hola! Quiero conectar mi negocio con LYNK para aparecer en el mapa.";
+    window.open(`https://wa.me/527551049666?text=${encodeURIComponent(msg)}`, "_blank");
   };
   
   const handleShare = async () => {
@@ -165,6 +170,19 @@ export default function QRPage() {
       <div className="mt-8 px-4 py-3 bg-zinc-900 border border-zinc-800 rounded-lg">
         <p className="text-zinc-500 text-sm">URL de la app:</p>
         <p className="text-white font-mono text-sm break-all">{appUrl}</p>
+      </div>
+
+      {/* Connect Business - WhatsApp CTA */}
+      <div className="mt-6 w-full max-w-md text-center">
+        <p className="text-zinc-400 text-sm mb-3">¿Tu negocio aún no está aquí?</p>
+        <Button
+          onClick={connectWhatsApp}
+          className="w-full h-12 bg-[#25D366] hover:bg-[#1fbe5a] text-[#052e16] font-semibold"
+          data-testid="qr-whatsapp-button"
+        >
+          <MessageCircle className="w-5 h-5 mr-2" />
+          Conectar mi negocio por WhatsApp
+        </Button>
       </div>
     </div>
   );

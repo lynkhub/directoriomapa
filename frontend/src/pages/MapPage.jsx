@@ -17,6 +17,13 @@ const API = `${BACKEND_URL}/api`;
 const IXTAPA_CENTER = [17.6635, -101.6085];
 const DEFAULT_ZOOM = 14;
 
+// WhatsApp contact for business owners
+const WHATSAPP_NUMBER = "527551049666";
+const WHATSAPP_MESSAGE = "¡Hola! Quiero conectar mi negocio con LYNK para aparecer en el mapa.";
+const openConnectWhatsApp = () => {
+  window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(WHATSAPP_MESSAGE)}`, "_blank");
+};
+
 // Logo URLs
 const LYNK_LOGO = "https://customer-assets.emergentagent.com/job_a0d78d00-0e00-43b3-9827-323306140fe0/artifacts/5827w7nf_4e8436d6bdafe56600e9e653fe7352d1.png";
 
@@ -282,6 +289,7 @@ export default function MapPage() {
   const [selectedBusiness, setSelectedBusiness] = useState(null);
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
   const [isDesktop, setIsDesktop] = useState(window.innerWidth >= 768);
+  const [showBanner, setShowBanner] = useState(true);
   
   // Handle window resize
   useEffect(() => {
@@ -498,6 +506,32 @@ export default function MapPage() {
         </button>
       </div>
       
+      {/* CTA Banner - Conecta tu negocio */}
+      {showBanner && (
+        <div className="cta-banner" data-testid="cta-banner">
+          <button
+            onClick={() => setShowBanner(false)}
+            className="cta-banner-close"
+            data-testid="cta-banner-close"
+            aria-label="Cerrar"
+          >
+            <X className="w-4 h-4" />
+          </button>
+          <div>
+            <p className="cta-banner-title">¿Tu negocio aún no está aquí?</p>
+            <p className="cta-banner-subtitle">Conecta tu negocio con quien lo está buscando</p>
+          </div>
+          <button
+            onClick={openConnectWhatsApp}
+            className="cta-banner-btn"
+            data-testid="cta-whatsapp-button"
+          >
+            <MessageCircle className="w-5 h-5" />
+            Conectar por WhatsApp
+          </button>
+        </div>
+      )}
+
       {/* Desktop Modal */}
       {isDesktop && selectedBusiness && (
         <Dialog open={!!selectedBusiness} onOpenChange={handleCloseDetail}>
